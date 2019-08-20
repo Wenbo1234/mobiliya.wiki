@@ -42,3 +42,10 @@ OpenCV编译时提示错误“ Built target libprotobuf”
 　　cmake增加一个选项：
        -D ENABLE_CXX11=1
 　　这样也有可能编译不过去．这个时候要看看具体是哪里出错了，解决了就通过了．
+
+
+成功log：
+1.安装opencv 3.4版本
+2.运行opencv demo
+编译需要用到g++ topcv.cpp -o topcv `pkg-config opencv --cflags --libs`
+
