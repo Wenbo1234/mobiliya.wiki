@@ -46,6 +46,34 @@ OpenCV编译时提示错误“ Built target libprotobuf”
 
 成功log：
 1.安装opencv 3.4版本
-2.运行opencv demo
+2.编译demo，需要用到下面参数；
 编译需要用到g++ topcv.cpp -o topcv `pkg-config opencv --cflags --libs`
 
+3.运行时候：
+error while loading shared libraries: libopencv_highgui.so.3.0: cannot open shared object file
+
+解决方法：
+
+（1）ldd dlsd查看缺少哪些库：
+（2）locate libopencv_imgcodecs.so.3.0
+
+查找这个库的所在目录，发现在/usr/local/opencv-3.0.0/目录下
+3）在/etc/ld.so.conf.d目录中新建一个xxx.conf文件
+
+并在其内容中写入刚才找到的库的路径：
+
+例如vim /etc/ld.so.conf.d/opencv.conf
+
+添加：
+
+/usr/local/lib
+
+/usr/local/opencv-3.0.0/lib
+
+（注意，编辑此文件需要su权限）
+
+保存后执行：
+
+ldconfig
+
+（4)重新运行./dlsd 正常运行
